@@ -1,0 +1,8 @@
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.7
+pymoo>=0.6
+SALib>=1.4
+cantera>=3.0   # only for validation/cantera_energy_balance_check.py and sensitivity/thermo_basis_sensitivity.py
+numba>=0.59   # study2
+pandas>=2.0   # study2

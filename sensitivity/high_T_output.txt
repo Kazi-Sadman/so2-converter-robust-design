@@ -1,0 +1,39 @@
+Lab data: 362-404 C, 105 usable points. Activation-energy terms: HW refit 15088 K (125 kJ/mol), M1 refit 23076 K (192 kJ/mol), Kiss 10682 K (89 kJ/mol)
+
+Fitted MVN to 300 bootstrap replicates: mean=[2.0982000e+01 1.5002148e+04 1.5190000e+00]
+A/B. Rate prediction at fixed gas composition (X = 30% conversion state), relative to best-fit HW rate
+  T(C)  in data range  bootstrap 5%  bootstrap 95%  95/5 width  M1 refit    Kiss  Calderbank(report)
+   380            yes          0.72           1.40        1.93      0.02    1.18                0.25
+   404            yes          0.69           1.53        2.22      0.04    0.93                0.26
+   450             NO          0.60           1.85        3.10      0.08    0.61                0.27
+   500             NO          0.49           2.26        4.65      0.16    0.41                0.29
+   550             NO          0.39           2.78        7.12      0.29    0.29                0.30
+   600             NO          0.32           3.29       10.20      0.51    0.21                0.31
+   620             NO          0.30           3.53       11.77      0.63    0.19                0.32
+
+C. Extrapolation skill: fit on the lower-temperature part of the data, predict the upper part
+  fit set: 56 points (T <= 380 C); prediction set: 49 points (T > 380 C, up to 404 C)
+  RMS log-error: fit set (in-sample) = 0.624; prediction set (extrapolated) = 0.547 (factor 1.73); same prediction set with the all-data fit = 0.432
+  fitted activation-energy term theta1: all data 15088 K; lower-T subset 10825 K (-28%)
+
+D1. Overall conversion of fixed designs when the activation-energy slope theta1 is changed by delta,
+    with the rate at T_ref = 660 K (centre of the lab data) held fixed (pure extrapolation perturbation).
+    Slope of the plant-fitted Kiss et al. rate is 10682 K, i.e. delta = -29% relative to theta1 = 15088 K.
+design                                                -30%    -20%    -10%     +0%    +10%    +20%
+baseline                                            0.9075  0.9290  0.9449  0.9559  0.9649  0.9719
+Table IV analogue optimum (X=0.98)                  0.9309  0.9549  0.9706  0.9810  0.9874  0.9902
+practical optimum, Tin<=480 C (rigorous eta)        0.9552  0.9723  0.9828  0.9886  0.9919  0.9935
+practical optimum, Tin<=450 C (rigorous eta)        0.9545  0.9707  0.9805  0.9865  0.9905  0.9934
+
+D2. Overall conversion of the same designs under different kinetic forms
+design                                             HW refit + simplified  | M1 (Calderbank-type) r | Kiss et al. plant-fitt | Calderbank, original r
+baseline                                                           0.9559 |                 0.7400 |                 0.9940 |                 0.9803
+Table IV analogue optimum (X=0.98)                                 0.9810 |                 0.9237 |                 0.9908 |                 0.9920
+practical optimum, Tin<=480 C (rigorous eta)                       0.9886 |                 0.9481 |                 0.9933 |                 0.9946
+practical optimum, Tin<=450 C (rigorous eta)                       0.9865 |                 0.7921 |                 0.9967 |                 0.9949
+
+E. Exposure: bed temperature windows (C) of the designs versus the lab-data maximum of 404 C
+  baseline                                           beds: 420-624, 438-496, 438-462, 420-427
+  Table IV analogue optimum (X=0.98)                 beds: 469-621, 479-565, 479-494, 480-533
+  practical optimum, Tin<=480 C (rigorous eta)       beds: 442-635, 480-543, 480-494, 480-515
+  practical optimum, Tin<=450 C (rigorous eta)       beds: 448-638, 449-500, 450-466, 450-502
