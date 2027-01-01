@@ -8,7 +8,7 @@ Nothing is tuned to the plant data. The activity factor `a` is only computed AFT
       pass 3 = 20 350 L, pass 4 = 22 000 L; stack 350-500 ppm SO2; overall conversion given as 99.5 %.
       Volumes of passes 1-2 and the inlets of passes 3-4 are not given: X2 is scanned, the inlets are set to the values
       that are BEST for the model, so the prediction is an upper bound.
- GG : converter of Gomez-Garcia et al., Chem. Eng. J. 282 (2015) 101. Volumes 15/24/16/27 m3, D = 10.7 m, 8.36 % SO2,
+ GG : converter of Gomez-Garcia et al., Chem. Eng. J. 282 (2015) 101. Volumes 15/24/16/27 m3, D = 10.7 m, 8.36 % SO2, 8.9 % O2, 2.0265 bar,
       T_in1 = 683 K; plant outlets 887/839/749/738 K; cumulative conversion 54.3/83.8/91.7/99.7 %.
 Author: M. R. Ahmed (KUET). Code assistance: Claude (Anthropic).
 """
@@ -38,20 +38,20 @@ O['J']['a_inf'] = {n: np.percentile([need(.84, v, t) for t in sub[:120]], [5, 50
 
 # ------------------------------------------------------------------ Gomez-Garcia converter
 V = np.array([15., 24, 16, 27]); X = np.array([.543, .838, .917, .997]); To = np.array([887., 839, 749, 738])-273.15; A = np.pi*10.7**2/4
-def rise1(s, o=None): f = gas(s, 20.95-s if o is None else o); return c.T_ad(f, 409.85, X[0]*f[0])
-f = gas(8.36, 12.59); n = f.copy(); xo = 0; Ti = []; st = []
+def rise1(s, o=None): f = gas(s, 8.9 if o is None else o); return c.T_ad(f, 409.85, X[0]*f[0])
+f = gas(8.36, 8.9); n = f.copy(); xo = 0; Ti = []; st = []
 for b in range(4):
     dx = (X[b]-xo)*f[0]; Ti.append(brentq(lambda T: c.T_ad(n, T, dx)-To[b], 200, 650)); st.append(n.copy()); n = c.comp(n, dx); xo = X[b]
     if b == 2: n[2] *= .01
 Ti[0] = 409.85
 O['GG'] = dict(Tout1_model=rise1(8.36), Tout1_plant=To[0], Tout1_O2=[rise1(8.36, o) for o in (6., 15.)], SO2_to_close=brentq(lambda s: rise1(s)-To[0], 6, 16), Tin=Ti,
-    tpd_5000kgh=5000/3.6/np.dot(gas(8.36, 12.59, 1.), c.MW)*.0836*.98*98.079e-6*86400)
+    tpd_5000kgh=5000/3.6/np.dot(gas(8.36, 8.9, 1.), c.MW)*.0836*.98*98.079e-6*86400)
 O['GG']['load_5000kgh'] = V.sum()*1000/O['GG']['tpd_5000kgh']
 for nm, md in (('fit', 0), ('kiss', 1)):                        # gas flow (mol/s) with which each bed alone gives its recorded conversion
     q = []; xo = 0
     for b in range(4):
         tg = 1-(1-X[b])/(1-xo); xo = X[b]; vs = np.geomspace(.05, 400, 160)
-        xs = np.array([c.simulate1(np.array([Ti[b]]), np.array([v/A]), th, 1., st[b], 9, 1.2, A, 600., md, int(md == 0), np.array([200]), .99)[0][0] for v in vs])
+        xs = np.array([c.simulate1(np.array([Ti[b]]), np.array([v/A]), th, 1., st[b], 9, 2.0, A, 600., md, int(md == 0), np.array([200]), .99)[0][0] for v in vs])
         i = np.where(xs >= tg)[0]; q.append(float(V[b]/np.interp(tg, xs[:i[0]+1], vs[:i[0]+1])*1000) if len(i) else None)
     O['GG']['flow_'+nm] = q
 
